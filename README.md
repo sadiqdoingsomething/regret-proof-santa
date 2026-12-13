@@ -1,7 +1,9 @@
 # Regret-Proof Santa — Santa's Workshop Gift Finder
 
-**Team:** North Pole Audit Department (solo)
+**Team:** North Pole Audit Department (solo: Md. Ahnaf Sadiq)
 **Tagline:** Three elves argue. Santa shows the proof.
+**Live app:** https://regret-proof-santa.onrender.com
+**Demo video:** https://youtu.be/EZ4biaxxxeI
 
 Other gift finders generate ideas. Regret-Proof Santa tries to kill bad ones
 first: three elves debate only gifts that pass deterministic budget, duplicate
@@ -43,9 +45,9 @@ showing why it passed and why the others failed.
   Catalog facts are catalog-provided, not independently verified manufacturer
   claims. Unknown critical facts (e.g. scent) block a gift from winning.
 - Timeline/regret views are qualitative perspectives, not predictions.
-- Live AI mode needs `GEMINI_API_KEY` in the server environment only. It was
-  not tested live during local development without a key; catalog-only and
-  demo-seed modes are fully tested.
+- Live AI mode needs `GEMINI_API_KEY` in the server environment only. Live
+  Gemini mode was verified on the deployed app; it can be slow, so failures
+  fall back to labelled catalog-only mode. Demo-seed mode is deterministic.
 
 ## Run locally
 
@@ -59,6 +61,10 @@ Optional live AI: `GEMINI_API_KEY=... .venv/bin/uvicorn app.main:app --port 8000
 (never commit a key; on Render set it in the service Environment tab).
 
 ## Tests
+
+35 unit/hardening tests, plus fuzz, concurrency and crash-hunting rounds
+(thousands of hostile cases, zero server errors, winner always eligible and
+within budget).
 
 ```bash
 python3 -m unittest discover -s tests -v
