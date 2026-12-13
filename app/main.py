@@ -44,8 +44,9 @@ async def api_decide(request: Request):
     if not preflight(profile) and not profile["demo_seed"] and not profile["candidate_ids"]:
         ai_result = try_ai(profile)
     result = decide(payload, ai_result=ai_result)
+    result["ai_status"] = (ai_result or {}).get("ai_status")
     if result["mode"] == "catalog-only":
-        result["mode_label"] = "Catalog-only mode — AI debate unavailable"
+        result["mode_label"] = f"Catalog-only mode — AI debate unavailable ({result.get(chr(39)+chr(39)) or result.get('ai_status')})"
     elif result["mode"] == "live-ai":
         result["mode_label"] = "Live AI mode — Gemini shortlisted catalog gifts and wrote elf arguments; code gated them"
     else:

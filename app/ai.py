@@ -5,7 +5,7 @@ from .catalog import ITEMS, BY_ID
 def try_ai(profile):
     key = (os.environ.get("GEMINI_API_KEY") or "").strip()
     if not key:
-        return None
+        return {"ai_status":"no_key"}
     model = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
     catalog = [{"id": i["id"], "name": i["name"], "tags": i["tags"],
                 "price_low": i["price_low"], "price_high": i["price_high"]} for i in ITEMS]
@@ -25,11 +25,13 @@ def try_ai(profile):
             data = json.loads(resp.read().decode())
         text = data["candidates"][0]["content"]["parts"][0]["text"]
         parsed = json.loads(text)
-    except Exception:
-        return None
+    except urllib.error.HTTPError as e:
+        return {"ai_status": f"http_{e.code}"}
+    except Exception as e:
+        return {"ai_status": type(e).__name__}
     ids = [i for i in parsed.get("shortlist_ids", []) if i in BY_ID][:9]
     if len(ids) < 3:
-        return None
+        return {"ai_status":"bad_shortlist"}
     elf_text = parsed.get("elf_text") if isinstance(parsed.get("elf_text"), dict) else {}
     clean = {}
     for k in ("practical", "sentimental", "chaotic"):
@@ -37,4 +39,4 @@ def try_ai(profile):
         if isinstance(v, dict) and v.get("argument"):
             clean[k] = {"argument": str(v["argument"])[:600],
                         "objection": str(v.get("objection") or "")[:600]}
-    return {"shortlist_ids": ids, "elf_text": clean}
+    return {"shortlist_ids": ids, "elf_text": clean, "ai_status":"ok"}
