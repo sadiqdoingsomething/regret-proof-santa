@@ -18,14 +18,14 @@ def try_ai(profile):
         '"sentimental":{"argument":"...","objection":"..."},"chaotic":{"argument":"...","objection":"..."}}}\n'
         f"Recipient profile: {json.dumps(profile)}\nCatalog: {json.dumps(catalog)}")
     body = json.dumps({"contents": [{"parts": [{"text": prompt}]}],
-                       "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2, "maxOutputTokens": 4096}}).encode()
+                       "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2, "maxOutputTokens": 4096, "thinkingConfig": {"thinkingBudget": 0}}}).encode()
     req = urllib.request.Request(
         f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
         data=body, headers={"Content-Type": "application/json", "x-goog-api-key": key}, method="POST")
     try:
         with urllib.request.urlopen(req, timeout=45) as resp:
             data = json.loads(resp.read().decode())
-        text = data["candidates"][0]["content"]["parts"][0]["text"]
+        text = "".join(part.get("text","") for part in data["candidates"][0]["content"]["parts"])
         t = text.strip().strip("`")
         if t.lower().startswith("json"): t = t[4:].strip()
         parsed = json.loads(t[t.index("{"):t.rindex("}")+1])
