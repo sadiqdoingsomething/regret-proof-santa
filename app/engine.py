@@ -4,7 +4,7 @@ AI may propose and argue. Code gates. Santa can only pick an ELIGIBLE gift.
 Evidence wording: decisions are verified against the supplied catalog and the
 declared rules only -- catalog facts are not independently verified.
 """
-import hashlib, json, re
+import hashlib, json, math, re
 from .catalog import ITEMS, BY_ID, CATALOG_VERSION
 
 DEMO_PROFILE = {
@@ -17,35 +17,62 @@ DEMO_CANDIDATES = ["scented-lure-kit", "fishing-rod", "premium-fishing-reel",
     "fishing-journal", "compact-outdoor-notebook", "fishing-rod-holder",
     "tackle-organizer", "waterproof-gloves", "fishing-experience-voucher"]
 
-def _list(v):
+def _clean(v, limit):
+    if isinstance(v, bool) or not isinstance(v, (str, int, float)): return ""
+    if isinstance(v, float) and not math.isfinite(v): return ""
+    return re.sub(r"[\x00-\x1f\x7f]", " ", str(v))[:limit].strip()
+
+def _list(v, limit=60):
     if v is None: return []
-    if isinstance(v, list): return [str(x).strip() for x in v if str(x).strip()]
-    return [x.strip() for x in re.split(r"[,;]", str(v)) if x.strip()]
+    if isinstance(v, list):
+        out = []
+        for x in v[:50]:
+            t = _clean(x, limit)
+            if t: out.append(t)
+            if len(out) >= 10: break
+        return out
+    if isinstance(v, (str, int, float)) and not isinstance(v, bool):
+        return [x.strip()[:limit] for x in re.split(r"[,;]", _clean(v, 2000)) if x.strip()][:10]
+    return []
+
+def _bool(v, default=False):
+    if isinstance(v, bool): return v
+    if isinstance(v, str): return v.strip().lower() in ("1", "true", "yes", "on")
+    if isinstance(v, (int, float)) and math.isfinite(v): return bool(v)
+    return default
 
 def normalize_profile(p):
-    p = dict(p or {})
+    if not isinstance(p, dict): p = {}
     budget = p.get("budget_override", p.get("budget"))
+    if isinstance(budget, bool): budget = None
     try: budget = float(budget) if budget not in (None, "") else None
-    except (TypeError, ValueError): budget = None
+    except (TypeError, ValueError, OverflowError): budget = None
+    if budget is not None and (not math.isfinite(budget) or budget > 1_000_000): budget = None
     need = p.get("need_by_days")
+    if isinstance(need, bool): need = None
     try: need = int(need) if need not in (None, "") else None
-    except (TypeError, ValueError): need = None
+    except (TypeError, ValueError, OverflowError): need = None
+    if need is not None and not (0 <= need <= 3650): need = None
+    space = _clean(p.get("space"), 20).lower()
+    cand = []
+    for cid in _list(p.get("candidate_ids"), 80):
+        if cid not in cand: cand.append(cid)
     return {
-        "recipient": str(p.get("recipient") or "Someone")[:60],
-        "interests": [x.lower()[:40] for x in _list(p.get("interests"))][:10],
+        "recipient": _clean(p.get("recipient"), 60) or "Someone",
+        "interests": list(dict.fromkeys(x.lower()[:40] for x in _list(p.get("interests"), 40)))[:10],
         "budget": budget,
         "already_owns": [x.lower()[:60] for x in _list(p.get("already_owns"))][:10],
-        "dislikes": [x.lower()[:40] for x in _list(p.get("dislikes"))][:10],
-        "scent_sensitive": bool(p.get("scent_sensitive")),
-        "no_alcohol": bool(p.get("no_alcohol")),
-        "no_subscription": bool(p.get("no_subscription", True)),
-        "space": str(p.get("space") or "any").lower(),
+        "dislikes": [x.lower()[:40] for x in _list(p.get("dislikes"), 40)][:10],
+        "scent_sensitive": _bool(p.get("scent_sensitive")),
+        "no_alcohol": _bool(p.get("no_alcohol")),
+        "no_subscription": _bool(p.get("no_subscription", True), True),
+        "space": space if space in ("any", "small", "medium", "large") else "any",
         "need_by_days": need,
-        "ambiguous_clue": str(p.get("ambiguous_clue") or "")[:200],
-        "demo_seed": bool(p.get("demo_seed")),
-        "candidate_ids": _list(p.get("candidate_ids"))[:18] or None,
-        "ask_again": bool(p.get("ask_again")),
-        "previous_winner_id": p.get("previous_winner_id"),
+        "ambiguous_clue": _clean(p.get("ambiguous_clue"), 200),
+        "demo_seed": _bool(p.get("demo_seed")),
+        "candidate_ids": cand[:18] or None,
+        "ask_again": _bool(p.get("ask_again")),
+        "previous_winner_id": _clean(p.get("previous_winner_id"), 80) or None,
     }
 
 def preflight(profile):
@@ -77,6 +104,7 @@ def _duplicate(item, profile):
     aliases = {_norm(a) for a in item["aliases"]} | {_norm(item["name"])}
     for owned in profile["already_owns"]:
         o = _norm(owned)
+        if not o: continue
         if o in aliases:
             return owned, f"already owns '{owned}', which matches this item's alias/category"
         # category-level match only for exact single-category equality, never substring:
@@ -110,7 +138,8 @@ def gate(item, profile):
     else:
         for d in profile["dislikes"]:
             hay = _tokens(item["name"]) | set(item["tags"]) | set(item["categories"])
-            if _tokens(d) and _tokens(d) <= hay or _norm(d) in {_norm(a) for a in item["aliases"]}:
+            nd = _norm(d)
+            if nd and ((_tokens(d) and _tokens(d) <= hay) or nd in {_norm(a) for a in item["aliases"] if _norm(a)}):
                 safety_fail = (f"Matches stated dislike '{d}'.", f"remove the '{d}' conflict")
                 break
     if safety_fail:
@@ -162,14 +191,16 @@ CLAIM_FIELDS = {"WITHIN_BUDGET": "price_high", "SCENT_FREE": "scent",
 
 def validate_claims(claims, profile):
     checked = []
-    for c in claims or []:
+    if not isinstance(claims, list): claims = []
+    for c in claims[:50]:
+        if not isinstance(c, dict): c = {}
         gift = BY_ID.get(c.get("gift_id"))
         ctype, field = c.get("claim_type"), c.get("evidence_field")
         ok, why = False, ""
         if gift is None: why = "gift_id not in catalog"
         elif ctype not in CLAIM_FIELDS: why = "unknown claim_type"
         elif field != CLAIM_FIELDS[ctype] or field not in gift: why = "evidence field does not match claim"
-        elif ctype == "WITHIN_BUDGET": ok = gift["price_high"] <= profile["budget"]; why = f"price_high={gift['price_high']} vs budget={profile['budget']:g}"
+        elif ctype == "WITHIN_BUDGET": ok = profile.get("budget") is not None and gift["price_high"] <= profile["budget"]; why = f"price_high={gift['price_high']} vs budget={profile.get('budget')}"
         elif ctype == "SCENT_FREE": ok = gift["scent"] == "none"; why = f"scent={gift['scent']}"
         elif ctype == "MATCHES_INTEREST": ok = bool(set(profile["interests"]) & set(gift["tags"])); why = f"tags={gift['tags']}"
         elif ctype == "SMALL_SIZE": ok = gift["size"] == "small"; why = f"size={gift['size']}"
@@ -283,7 +314,7 @@ def decide(raw_profile, ai_result=None):
     ai_text = (ai_result or {}).get("elf_text") if base["mode"] == "live-ai" else None
     debate, claims = elf_debate(eligible, profile, ai_text)
     if ai_result and ai_result.get("claims"):
-        claims = claims + ai_result["claims"]
+        claims = claims + (ai_result["claims"][:50] if isinstance(ai_result["claims"], list) else [])
     evidence = validate_claims(claims, profile)
     regret = worlds_and_regret(eligible, profile)
     winner = runner = None
@@ -346,10 +377,12 @@ def decide(raw_profile, ai_result=None):
                 if profile["ask_again"] and winner and profile["previous_winner_id"] else None}
 
 def replay(raw_profile, expected_hash=None, expected_winner_id=None):
-    result = decide({**dict(raw_profile or {}), "candidate_ids": (raw_profile or {}).get("candidate_ids")})
+    if not isinstance(raw_profile, dict): raw_profile = {}
+    result = decide({**raw_profile, "candidate_ids": raw_profile.get("candidate_ids")})
     winner_id = result["winner"]["item"]["id"] if result["winner"] else None
-    return {"winner_id": winner_id, "input_hash": result["receipt"]["input_hash"],
-            "replay_token": result["receipt"]["replay_token"],
-            "matches_hash": expected_hash in (None, result["receipt"]["input_hash"]),
+    receipt = result.get("receipt") or {}
+    return {"winner_id": winner_id, "input_hash": receipt.get("input_hash"),
+            "replay_token": receipt.get("replay_token"),
+            "matches_hash": expected_hash in (None, receipt.get("input_hash")),
             "matches_winner": expected_winner_id in (None, winner_id),
             "deterministic": True}
