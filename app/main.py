@@ -46,7 +46,7 @@ async def api_decide(request: Request):
     result = decide(payload, ai_result=ai_result)
     result["ai_status"] = (ai_result or {}).get("ai_status")
     if result["mode"] == "catalog-only":
-        result["mode_label"] = f"Catalog-only mode — AI debate unavailable ({result.get(chr(39)+chr(39)) or result.get('ai_status')})"
+        result["mode_label"] = "Catalog-only mode — AI debate unavailable"
     elif result["mode"] == "live-ai":
         result["mode_label"] = "Live AI mode — Gemini shortlisted catalog gifts and wrote elf arguments; code gated them"
     else:
