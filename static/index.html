@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Regret-Proof Santa — Santa's Workshop Gift Finder</title>
+<style>
+:root{--green:#0b3d2e;--green2:#10503c;--cream:#fff8e7;--gold:#c9a227;--red:#b3261e;--amber:#9a6a00;--ink:#17352a}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--green);color:var(--ink)}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.75;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh)}}
+header{color:var(--cream);text-align:center;padding:18px 12px 6px;position:relative}
+header h1{margin:0;font-size:clamp(28px,4vw,44px)}header p{margin:4px 0;color:#f3d98b;font-style:italic}
+main{display:grid;grid-template-columns:280px 1fr 360px;gap:14px;padding:14px;max-width:1500px;margin:auto;position:relative}
+.panel{background:var(--cream);border:2px solid var(--gold);border-radius:14px;padding:16px}
+.panel h2{margin-top:0;font-size:20px}
+label{display:block;font-size:14px;margin:10px 0 3px;font-weight:bold}
+input,select,textarea{width:100%;padding:8px;border:1px solid #b9a86a;border-radius:8px;background:#fff;font:inherit}
+.check{display:flex;gap:8px;align-items:center;font-weight:normal}.check input{width:auto}
+button{background:var(--green2);color:#fff;border:0;border-radius:9px;padding:11px 14px;font:inherit;font-weight:bold;cursor:pointer;margin-top:12px;width:100%}
+button.gold{background:var(--gold);color:#231a00}button:disabled{opacity:.55}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card{background:#fff;border:1px solid #d8c98f;border-radius:12px;padding:12px;position:relative;min-height:150px}
+.card h3{margin:22px 0 4px;font-size:16px}.price{color:#5b4a00;font-weight:bold}
+.stamp{position:absolute;top:10px;right:8px;transform:rotate(6deg);border:3px solid;padding:2px 7px;border-radius:6px;font-weight:bold;font-size:12px;letter-spacing:.5px}
+.ELIGIBLE .stamp{color:#146c2e;border-color:#146c2e}.VETOED .stamp{color:var(--red);border-color:var(--red)}
+.NEEDS_VERIFICATION .stamp{color:var(--amber);border-color:var(--amber)}
+.code{font-family:ui-monospace,monospace;font-size:11px;background:#f1e6bd;border-radius:5px;padding:2px 5px;display:inline-block;margin:2px 2px 0 0}
+.reason,.unblock{font-size:13px}.unblock{color:var(--red);font-weight:bold}
+.elves{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.elf{background:#fff;border-radius:12px;padding:12px;border-top:6px solid var(--gold)}
+.avatar{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:24px;background:var(--green2)}
+.elf:nth-child(2) .avatar{background:#8e3b63}.elf:nth-child(3) .avatar{background:#b3261e}
+.winner{font-size:26px;margin:6px 0}.mode{background:#e8f3ec;border-radius:8px;padding:8px;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #d8c98f;padding:5px;text-align:left}
+details{margin-top:10px}summary{cursor:pointer;font-weight:bold}
+footer{color:var(--cream);text-align:center;padding:8px 14px 22px;position:relative}
+.saved li{margin:6px 0}.saved button{width:auto;padding:3px 9px;margin:0 0 0 8px}
+@media(max-width:1024px){main{grid-template-columns:1fr}.grid,.elves{grid-template-columns:1fr}}
+</style></head><body>
+<div class="snow" aria-hidden="true"></div>
+<header><h1>🎄 Regret-Proof Santa</h1><p>Three elves argue. Santa shows the proof.</p>
+<small>Team: North Pole Audit Department · Santa's Workshop Gift Finder</small></header>
+<main>
+<section class="panel" aria-label="Recipient constraints"><h2>Recipient</h2>
+<label for="recipient">Recipient name</label><input id="recipient" value="Dad">
+<label for="interests">Interests (comma separated) *</label><input id="interests" value="fishing, outdoors">
+<label for="budget">Budget USD *</label><input id="budget" type="number" min="1" value="40">
+<label for="owns">Already owns</label><input id="owns" value="fishing rod">
+<label for="dislikes">Dislikes</label><input id="dislikes" placeholder="e.g. candles">
+<label class="check"><input id="scent" type="checkbox" checked> Scent-sensitive</label>
+<label class="check"><input id="noalcohol" type="checkbox"> No alcohol</label>
+<label class="check"><input id="nosub" type="checkbox" checked> No subscriptions</label>
+<label for="space">Living space</label><select id="space"><option value="any">Any</option><option value="small" selected>Small</option><option value="medium">Medium</option><option value="large">Large</option></select>
+<label for="need">Need by (days)</label><input id="need" type="number" min="0" value="3">
+<label for="clue">Ambiguous clue (optional)</label><input id="clue" placeholder="e.g. loves fishing but has little free time">
+<button id="find">Find Gifts</button>
+<button id="demo" class="gold">Load Demo (deterministic seed)</button>
+<p id="status" role="status"></p>
+<h2>Saved gift list</h2><ul class="saved" id="saved"></ul>
+</section>
+<section class="panel" aria-label="Gift veto wall"><h2>The Veto Wall</h2>
+<p>AI proposes. Code gates. Elves debate only gifts that survive.</p>
+<div class="grid" id="wall"><p>Press Find Gifts, or Load Demo.</p></div>
+<div class="elves" id="elves"></div>
+<button id="again" class="gold" disabled>Ask the elves again</button>
+<p id="againNote"></p></section>
+<aside class="panel" aria-label="Santa proof receipt"><h2>Santa's Proof Receipt</h2>
+<div id="receipt"><p>No decision yet.</p></div>
+<label for="budgetSlider">What-if budget: $<span id="sliderVal">40</span></label>
+<input id="budgetSlider" type="range" min="10" max="100" value="40">
+<label for="timeline">Timeline</label>
+<input id="timeline" type="range" min="0" max="2" step="1" value="0">
+<p id="timelineText">25 Dec — opening-day delight (qualitative perspective, not a prediction).</p>
+<button id="replay" disabled>Replay this decision</button><p id="replayNote"></p>
+<button id="save" class="gold" disabled>Save winner to gift list</button>
+</aside></main>
+<footer id="trace">9 candidates → ? eligible → 1 winner</footer>
+<script>
+const $=id=>document.getElementById(id);
+for(let i=0;i<50;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.animationDuration=(6+Math.random()*8)+'s';s.style.animationDelay=(-Math.random()*8)+'s';document.querySelector('.snow').appendChild(s)}
+let last=null,lastProfile=null;
+function profile(demo=false){return{recipient:$('recipient').value,interests:$('interests').value,budget:Number($('budget').value)||null,
+already_owns:$('owns').value,dislikes:$('dislikes').value,scent_sensitive:$('scent').checked,no_alcohol:$('noalcohol').checked,
+no_subscription:$('nosub').checked,space:$('space').value,need_by_days:$('need').value===''?null:Number($('need').value),
+ambiguous_clue:$('clue').value,demo_seed:demo}}
+async function decide(p){$('status').textContent='Elves are arguing…';$('find').disabled=true;
+ try{const r=await fetch('/api/decide',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)});
+ const d=await r.json();last=d;lastProfile=p;render(d)}catch(e){$('status').textContent='Error: could not reach the workshop. Try Load Demo.'}
+ $('find').disabled=false}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(d){$('status').textContent=d.mode_label||'';
+ if(d.outcome==='preflight_refusal'){$('wall').innerHTML='<p><strong>'+esc(d.refusal.code)+'</strong><br>'+esc(d.refusal.question)+'</p>';
+  $('elves').innerHTML='';$('receipt').innerHTML='<p>Santa refuses to guess. No AI call was made.</p>';return}
+ $('wall').innerHTML=d.candidates.map(c=>{const bad=c.gate.rules.filter(r=>r.status!=='PASS');
+  return `<article class="card ${c.status}"><span class="stamp">${c.status.replace('_',' ')}</span>
+  <h3>${esc(c.item.name)}</h3><div class="price">Est. $${c.item.price_low}–$${c.item.price_high}</div>
+  <p>${esc(c.item.description)}</p>${bad.map(r=>`<span class="code">${r.code}</span>`).join('')}
+  ${c.gate.blocked_reasons.map(r=>`<p class="reason">${esc(r)}</p>`).join('')}
+  ${c.gate.unblock_delta?`<p class="unblock">Unblock: ${esc(c.gate.unblock_delta)}</p>`:''}
+  ${c.score?`<p>Score ${c.score.total}/10</p>`:''}</article>`}).join('');
+ const icons={practical:'📋',sentimental:'💛',chaotic:'🎉'};
+ $('elves').innerHTML=d.debate.map(e=>`<article class="elf"><div class="avatar" aria-hidden="true">${icons[e.elf]}</div>
+  <h3>${esc(e.name)}</h3><p><em>${esc(e.criterion)}</em></p><p><strong>Pick:</strong> ${esc(e.pick_name)}</p>
+  <p>${esc(e.argument)}</p><p>${esc(e.objection)}</p></article>`).join('');
+ const r=d.receipt;
+ let regret='';if(d.regret){regret=`<p>${esc(d.regret.sentence)}</p><table><tr><th>Gift</th><th>World A regret</th><th>World B regret</th><th>Max</th></tr>`+
+  d.regret.rows.map(x=>`<tr><td>${esc(x.gift_name)}</td><td>${x.regret.A}</td><td>${x.regret.B}</td><td>${x.max_regret}</td></tr>`).join('')+'</table>'+
+  (d.regret.flip_question?`<p><strong>${esc(d.regret.flip_question.question)}</strong></p>`:'')}
+ $('receipt').innerHTML=(d.winner?`<div class="winner">🎅 ${esc(r.winner_name)}</div><p>${esc(d.short_reason)}</p>
+  <p>Runner-up: ${esc(r.runner_up_name||'none')}</p>`:`<div class="winner">🎅 Santa refuses to pick</div>
+  <p>No gift passed every gate. Relaxation options:</p><ul>${d.relaxations.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`)
+  +`<p class="mode">${esc(d.mode_label||d.mode)}${d.pool_expanded?' · Pool expanded, constraints unchanged':''}</p>`+regret+
+  `<details><summary>Proof details</summary><p>Evidence claims checked ${r.evidence.checked}, verified ${r.evidence.verified}, struck ${r.evidence.struck}.</p>
+  <p>Catalog v${esc(r.catalog_version)} · seed ${esc(r.demo_seed||'live')} · hash ${esc(r.input_hash.slice(0,16))}…</p>
+  <p>${esc(r.wording)}</p></details>`;
+ $('trace').textContent=d.trace;$('again').disabled=false;$('replay').disabled=false;$('save').disabled=!d.winner;
+ if(d.ask_again_changed!==null&&d.ask_again_changed!==undefined)
+  $('againNote').textContent=d.ask_again_changed?'Ask-again changed the winner on the same candidate set.':'Ask-again kept the same winner on the same candidate set — the proof held.'}
+$('find').onclick=()=>decide(profile(false));
+$('demo').onclick=()=>{$('recipient').value='Dad';$('interests').value='fishing, outdoors';$('budget').value=40;$('owns').value='fishing rod';$('scent').checked=true;$('space').value='small';$('need').value=3;decide(profile(true))};
+$('again').onclick=()=>{if(!last)return;decide({...lastProfile,candidate_ids:last.candidate_ids,ask_again:true,previous_winner_id:last.receipt.winner_id})};
+$('budgetSlider').oninput=e=>{$('sliderVal').textContent=e.target.value};
+$('budgetSlider').onchange=e=>{if(!lastProfile)return;$('budget').value=e.target.value;decide({...lastProfile,budget:Number(e.target.value),candidate_ids:last?last.candidate_ids:null})};
+const times=['25 Dec — opening-day delight (qualitative perspective, not a prediction).','25 Jan — still being used after the holidays? (qualitative)','25 Jun — lasting relevance six months on (qualitative)'];
+$('timeline').oninput=e=>{$('timelineText').textContent=times[e.target.value]};
+$('replay').onclick=async()=>{const r=await fetch('/api/replay',{method:'POST',headers:{'Content-Type':'application/json'},
+ body:JSON.stringify({profile:{...lastProfile,candidate_ids:last.candidate_ids},expected_hash:last.receipt.input_hash,expected_winner_id:last.receipt.winner_id})});
+ const d=await r.json();$('replayNote').textContent=d.matches_hash&&d.matches_winner?'Replay reproduced the same winner and hash. Proof holds.':'Replay differs — investigate.'};
+function saved(){return JSON.parse(localStorage.getItem('rps-saved')||'[]')}
+function renderSaved(){$('saved').innerHTML=saved().map((s,i)=>`<li>${esc(s.recipient)}: ${esc(s.gift)}<button data-i="${i}">Delete</button></li>`).join('')||'<li>Nothing saved yet.</li>';
+ document.querySelectorAll('#saved button').forEach(b=>b.onclick=()=>{const a=saved();a.splice(b.dataset.i,1);localStorage.setItem('rps-saved',JSON.stringify(a));renderSaved()})}
+$('save').onclick=()=>{const a=saved();a.push({recipient:$('recipient').value,gift:last.receipt.winner_name});localStorage.setItem('rps-saved',JSON.stringify(a));renderSaved()};
+renderSaved();
+</script></body></html>

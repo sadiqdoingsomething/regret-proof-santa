@@ -1,0 +1,2040 @@
+{
+  "catalog_version": "1.0.0",
+  "note": "Generic gift item types with estimated price ranges. Not real products, brands, live prices or availability.",
+  "items": [
+    {
+      "id": "scented-lure-kit",
+      "name": "Scented lure kit",
+      "description": "Scented soft lures for freshwater fishing.",
+      "categories": [
+        "fishing"
+      ],
+      "interests": [
+        "fishing",
+        "outdoors"
+      ],
+      "tags": [
+        "fishing",
+        "outdoors"
+      ],
+      "price_low": 14,
+      "price_high": 19,
+      "currency": "USD",
+      "size": "small",
+      "scent": "scented",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 1,
+      "delivery_days_high": 2,
+      "aliases": [
+        "lure kit",
+        "scented lures"
+      ],
+      "retention": {
+        "dec": 8,
+        "jan": 6,
+        "jun": 4
+      },
+      "traits": {
+        "practical": 6,
+        "sentimental": 4,
+        "chaotic": 7
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "fishing-rod",
+      "name": "Fishing rod",
+      "description": "General-purpose spinning fishing rod.",
+      "categories": [
+        "fishing",
+        "rod"
+      ],
+      "interests": [
+        "fishing",
+        "outdoors"
+      ],
+      "tags": [
+        "fishing",
+        "outdoors"
+      ],
+      "price_low": 28,
+      "price_high": 38,
+      "currency": "USD",
+      "size": "large",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 2,
+      "delivery_days_high": 4,
+      "aliases": [
+        "fishing rod",
+        "spinning rod",
+        "rod"
+      ],
+      "retention": {
+        "dec": 9,
+        "jan": 8,
+        "jun": 8
+      },
+      "traits": {
+        "practical": 8,
+        "sentimental": 6,
+        "chaotic": 5
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "premium-fishing-reel",
+      "name": "Premium fishing reel",
+      "description": "Smooth premium spinning reel.",
+      "categories": [
+        "fishing",
+        "reel"
+      ],
+      "interests": [
+        "fishing",
+        "outdoors"
+      ],
+      "tags": [
+        "fishing",
+        "outdoors"
+      ],
+      "price_low": 45,
+      "price_high": 55,
+      "currency": "USD",
+      "size": "small",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 2,
+      "delivery_days_high": 3,
+      "aliases": [
+        "fishing reel",
+        "reel",
+        "spinning reel"
+      ],
+      "retention": {
+        "dec": 9,
+        "jan": 9,
+        "jun": 8
+      },
+      "traits": {
+        "practical": 9,
+        "sentimental": 6,
+        "chaotic": 6
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "fishing-journal",
+      "name": "Fishing journal",
+      "description": "Pocket journal for recording catches and spots.",
+      "categories": [
+        "fishing",
+        "journal"
+      ],
+      "interests": [
+        "fishing",
+        "outdoors",
+        "writing"
+      ],
+      "tags": [
+        "fishing",
+        "outdoors",
+        "writing"
+      ],
+      "price_low": 12,
+      "price_high": 18,
+      "currency": "USD",
+      "size": "small",
+      "scent": "unknown",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 1,
+      "delivery_days_high": 2,
+      "aliases": [
+        "fishing journal",
+        "catch journal"
+      ],
+      "retention": {
+        "dec": 8,
+        "jan": 7,
+        "jun": 7
+      },
+      "traits": {
+        "practical": 7,
+        "sentimental": 9,
+        "chaotic": 5
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "compact-outdoor-notebook",
+      "name": "Compact outdoor notebook",
+      "description": "Water-resistant pocket notebook for trips and catch notes.",
+      "categories": [
+        "outdoors",
+        "notebook"
+      ],
+      "interests": [
+        "fishing",
+        "outdoors",
+        "writing",
+        "travel"
+      ],
+      "tags": [
+        "fishing",
+        "outdoors",
+        "writing",
+        "travel"
+      ],
+      "price_low": 16,
+      "price_high": 22,
+      "currency": "USD",
+      "size": "small",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 1,
+      "delivery_days_high": 2,
+      "aliases": [
+        "outdoor notebook",
+        "pocket notebook",
+        "notebook"
+      ],
+      "retention": {
+        "dec": 9,
+        "jan": 9,
+        "jun": 9
+      },
+      "traits": {
+        "practical": 9,
+        "sentimental": 9,
+        "chaotic": 7
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "fishing-rod-holder",
+      "name": "Fishing rod holder",
+      "description": "Bank-side holder that keeps a rod secure.",
+      "categories": [
+        "fishing",
+        "accessory"
+      ],
+      "interests": [
+        "fishing",
+        "outdoors"
+      ],
+      "tags": [
+        "fishing",
+        "outdoors"
+      ],
+      "price_low": 11,
+      "price_high": 16,
+      "currency": "USD",
+      "size": "small",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 1,
+      "delivery_days_high": 3,
+      "aliases": [
+        "rod holder",
+        "fishing rod holder"
+      ],
+      "retention": {
+        "dec": 7,
+        "jan": 7,
+        "jun": 6
+      },
+      "traits": {
+        "practical": 8,
+        "sentimental": 4,
+        "chaotic": 4
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "tackle-organizer",
+      "name": "Tackle organizer box",
+      "description": "Divided box for hooks, weights and lures.",
+      "categories": [
+        "fishing",
+        "storage"
+      ],
+      "interests": [
+        "fishing",
+        "outdoors"
+      ],
+      "tags": [
+        "fishing",
+        "outdoors"
+      ],
+      "price_low": 15,
+      "price_high": 21,
+      "currency": "USD",
+      "size": "medium",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 1,
+      "delivery_days_high": 2,
+      "aliases": [
+        "tackle box",
+        "tackle organizer"
+      ],
+      "retention": {
+        "dec": 8,
+        "jan": 8,
+        "jun": 7
+      },
+      "traits": {
+        "practical": 9,
+        "sentimental": 4,
+        "chaotic": 4
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "waterproof-gloves",
+      "name": "Waterproof outdoor gloves",
+      "description": "Warm gloves for cold mornings outside.",
+      "categories": [
+        "outdoors",
+        "clothing"
+      ],
+      "interests": [
+        "fishing",
+        "outdoors",
+        "cycling",
+        "gardening"
+      ],
+      "tags": [
+        "fishing",
+        "outdoors",
+        "cycling",
+        "gardening"
+      ],
+      "price_low": 18,
+      "price_high": 26,
+      "currency": "USD",
+      "size": "small",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 1,
+      "delivery_days_high": 3,
+      "aliases": [
+        "gloves",
+        "waterproof gloves"
+      ],
+      "retention": {
+        "dec": 8,
+        "jan": 7,
+        "jun": 5
+      },
+      "traits": {
+        "practical": 8,
+        "sentimental": 5,
+        "chaotic": 4
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "fishing-experience-voucher",
+      "name": "Guided fishing experience voucher",
+      "description": "Half-day guided fishing session voucher.",
+      "categories": [
+        "experience",
+        "fishing"
+      ],
+      "interests": [
+        "fishing",
+        "outdoors",
+        "experience"
+      ],
+      "tags": [
+        "fishing",
+        "outdoors",
+        "experience"
+      ],
+      "price_low": 35,
+      "price_high": 40,
+      "currency": "USD",
+      "size": "small",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 0,
+      "delivery_days_high": 1,
+      "aliases": [
+        "fishing experience",
+        "guided fishing"
+      ],
+      "retention": {
+        "dec": 10,
+        "jan": 7,
+        "jun": 6
+      },
+      "traits": {
+        "practical": 5,
+        "sentimental": 8,
+        "chaotic": 10
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "chef-knife",
+      "name": "Chef knife",
+      "description": "Balanced everyday kitchen knife.",
+      "categories": [
+        "cooking",
+        "knife"
+      ],
+      "interests": [
+        "cooking",
+        "food"
+      ],
+      "tags": [
+        "cooking",
+        "food"
+      ],
+      "price_low": 24,
+      "price_high": 34,
+      "currency": "USD",
+      "size": "medium",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 2,
+      "delivery_days_high": 4,
+      "aliases": [
+        "chef knife",
+        "kitchen knife",
+        "knife"
+      ],
+      "retention": {
+        "dec": 8,
+        "jan": 9,
+        "jun": 9
+      },
+      "traits": {
+        "practical": 10,
+        "sentimental": 6,
+        "chaotic": 4
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "spice-set",
+      "name": "World spice sampler set",
+      "description": "Small jars of spices from several cuisines.",
+      "categories": [
+        "cooking",
+        "spices"
+      ],
+      "interests": [
+        "cooking",
+        "food"
+      ],
+      "tags": [
+        "cooking",
+        "food"
+      ],
+      "price_low": 18,
+      "price_high": 25,
+      "currency": "USD",
+      "size": "small",
+      "scent": "scented",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 1,
+      "delivery_days_high": 3,
+      "aliases": [
+        "spice set",
+        "spices"
+      ],
+      "retention": {
+        "dec": 9,
+        "jan": 8,
+        "jun": 6
+      },
+      "traits": {
+        "practical": 7,
+        "sentimental": 7,
+        "chaotic": 8
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "cast-iron-skillet",
+      "name": "Cast iron skillet",
+      "description": "Heavy skillet for stovetops and campfires.",
+      "categories": [
+        "cooking",
+        "pan"
+      ],
+      "interests": [
+        "cooking",
+        "food",
+        "outdoors"
+      ],
+      "tags": [
+        "cooking",
+        "food",
+        "outdoors"
+      ],
+      "price_low": 22,
+      "price_high": 32,
+      "currency": "USD",
+      "size": "large",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 2,
+      "delivery_days_high": 5,
+      "aliases": [
+        "skillet",
+        "cast iron pan",
+        "pan"
+      ],
+      "retention": {
+        "dec": 7,
+        "jan": 9,
+        "jun": 9
+      },
+      "traits": {
+        "practical": 10,
+        "sentimental": 7,
+        "chaotic": 4
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "cooking-class-voucher",
+      "name": "Cooking class voucher",
+      "description": "Hands-on small-group cooking class.",
+      "categories": [
+        "experience",
+        "cooking"
+      ],
+      "interests": [
+        "cooking",
+        "food",
+        "experience"
+      ],
+      "tags": [
+        "cooking",
+        "food",
+        "experience"
+      ],
+      "price_low": 30,
+      "price_high": 40,
+      "currency": "USD",
+      "size": "small",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 0,
+      "delivery_days_high": 1,
+      "aliases": [
+        "cooking class"
+      ],
+      "retention": {
+        "dec": 10,
+        "jan": 8,
+        "jun": 7
+      },
+      "traits": {
+        "practical": 6,
+        "sentimental": 9,
+        "chaotic": 8
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "vinyl-record",
+      "name": "Classic vinyl record",
+      "description": "A beloved album on vinyl.",
+      "categories": [
+        "music",
+        "record"
+      ],
+      "interests": [
+        "music"
+      ],
+      "tags": [
+        "music"
+      ],
+      "price_low": 20,
+      "price_high": 30,
+      "currency": "USD",
+      "size": "medium",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 2,
+      "delivery_days_high": 4,
+      "aliases": [
+        "vinyl",
+        "record",
+        "album"
+      ],
+      "retention": {
+        "dec": 9,
+        "jan": 8,
+        "jun": 8
+      },
+      "traits": {
+        "practical": 5,
+        "sentimental": 10,
+        "chaotic": 7
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "bluetooth-speaker",
+      "name": "Portable Bluetooth speaker",
+      "description": "Compact speaker for home and travel.",
+      "categories": [
+        "music",
+        "tech"
+      ],
+      "interests": [
+        "music",
+        "tech",
+        "travel"
+      ],
+      "tags": [
+        "music",
+        "tech",
+        "travel"
+      ],
+      "price_low": 25,
+      "price_high": 39,
+      "currency": "USD",
+      "size": "small",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 1,
+      "delivery_days_high": 3,
+      "aliases": [
+        "speaker",
+        "bluetooth speaker"
+      ],
+      "retention": {
+        "dec": 9,
+        "jan": 8,
+        "jun": 7
+      },
+      "traits": {
+        "practical": 8,
+        "sentimental": 6,
+        "chaotic": 7
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "guitar-strings-kit",
+      "name": "Guitar care and strings kit",
+      "description": "Strings, picks and cleaning cloth.",
+      "categories": [
+        "music",
+        "guitar"
+      ],
+      "interests": [
+        "music",
+        "guitar"
+      ],
+      "tags": [
+        "music",
+        "guitar"
+      ],
+      "price_low": 12,
+      "price_high": 18,
+      "currency": "USD",
+      "size": "small",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 1,
+      "delivery_days_high": 2,
+      "aliases": [
+        "guitar strings",
+        "strings"
+      ],
+      "retention": {
+        "dec": 7,
+        "jan": 7,
+        "jun": 6
+      },
+      "traits": {
+        "practical": 8,
+        "sentimental": 6,
+        "chaotic": 5
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "music-streaming-subscription",
+      "name": "Music streaming gift subscription",
+      "description": "Three months of a music streaming plan.",
+      "categories": [
+        "music",
+        "subscription"
+      ],
+      "interests": [
+        "music",
+        "tech"
+      ],
+      "tags": [
+        "music",
+        "tech"
+      ],
+      "price_low": 15,
+      "price_high": 15,
+      "currency": "USD",
+      "size": "small",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": true,
+      "delivery_days_low": 0,
+      "delivery_days_high": 1,
+      "aliases": [
+        "streaming subscription",
+        "music subscription"
+      ],
+      "retention": {
+        "dec": 9,
+        "jan": 6,
+        "jun": 3
+      },
+      "traits": {
+        "practical": 6,
+        "sentimental": 6,
+        "chaotic": 6
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "hardcover-novel",
+      "name": "Hardcover novel",
+      "description": "A critically loved hardcover novel.",
+      "categories": [
+        "reading",
+        "book"
+      ],
+      "interests": [
+        "reading",
+        "books"
+      ],
+      "tags": [
+        "reading",
+        "books"
+      ],
+      "price_low": 18,
+      "price_high": 28,
+      "currency": "USD",
+      "size": "medium",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 1,
+      "delivery_days_high": 3,
+      "aliases": [
+        "novel",
+        "book",
+        "hardcover book"
+      ],
+      "retention": {
+        "dec": 9,
+        "jan": 8,
+        "jun": 8
+      },
+      "traits": {
+        "practical": 6,
+        "sentimental": 10,
+        "chaotic": 6
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "reading-light",
+      "name": "Clip-on reading light",
+      "description": "Warm clip-on light for bedtime reading.",
+      "categories": [
+        "reading",
+        "light"
+      ],
+      "interests": [
+        "reading",
+        "books"
+      ],
+      "tags": [
+        "reading",
+        "books"
+      ],
+      "price_low": 12,
+      "price_high": 19,
+      "currency": "USD",
+      "size": "small",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 1,
+      "delivery_days_high": 2,
+      "aliases": [
+        "reading light",
+        "book light"
+      ],
+      "retention": {
+        "dec": 8,
+        "jan": 8,
+        "jun": 7
+      },
+      "traits": {
+        "practical": 9,
+        "sentimental": 7,
+        "chaotic": 5
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "bookstore-voucher",
+      "name": "Bookstore gift voucher",
+      "description": "Voucher for a local bookstore.",
+      "categories": [
+        "reading",
+        "voucher"
+      ],
+      "interests": [
+        "reading",
+        "books"
+      ],
+      "tags": [
+        "reading",
+        "books"
+      ],
+      "price_low": 20,
+      "price_high": 30,
+      "currency": "USD",
+      "size": "small",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 0,
+      "delivery_days_high": 1,
+      "aliases": [
+        "bookstore voucher",
+        "book voucher"
+      ],
+      "retention": {
+        "dec": 9,
+        "jan": 7,
+        "jun": 6
+      },
+      "traits": {
+        "practical": 7,
+        "sentimental": 8,
+        "chaotic": 6
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "board-game",
+      "name": "Strategy board game",
+      "description": "Two-to-four player strategy board game.",
+      "categories": [
+        "gaming",
+        "board game"
+      ],
+      "interests": [
+        "gaming",
+        "games",
+        "family"
+      ],
+      "tags": [
+        "gaming",
+        "games",
+        "family"
+      ],
+      "price_low": 28,
+      "price_high": 40,
+      "currency": "USD",
+      "size": "medium",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 2,
+      "delivery_days_high": 4,
+      "aliases": [
+        "board game",
+        "strategy game"
+      ],
+      "retention": {
+        "dec": 10,
+        "jan": 9,
+        "jun": 8
+      },
+      "traits": {
+        "practical": 7,
+        "sentimental": 9,
+        "chaotic": 9
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "gaming-headset",
+      "name": "Gaming headset",
+      "description": "Headset with microphone for online play.",
+      "categories": [
+        "gaming",
+        "headphones"
+      ],
+      "interests": [
+        "gaming",
+        "tech",
+        "music"
+      ],
+      "tags": [
+        "gaming",
+        "tech",
+        "music"
+      ],
+      "price_low": 32,
+      "price_high": 45,
+      "currency": "USD",
+      "size": "medium",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 2,
+      "delivery_days_high": 4,
+      "aliases": [
+        "headset",
+        "gaming headset",
+        "headphones"
+      ],
+      "retention": {
+        "dec": 9,
+        "jan": 8,
+        "jun": 7
+      },
+      "traits": {
+        "practical": 8,
+        "sentimental": 6,
+        "chaotic": 7
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "retro-game-console",
+      "name": "Retro handheld game console",
+      "description": "Pocket console with classic-style games.",
+      "categories": [
+        "gaming",
+        "console"
+      ],
+      "interests": [
+        "gaming",
+        "tech"
+      ],
+      "tags": [
+        "gaming",
+        "tech"
+      ],
+      "price_low": 35,
+      "price_high": 49,
+      "currency": "USD",
+      "size": "small",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 3,
+      "delivery_days_high": 6,
+      "aliases": [
+        "game console",
+        "handheld console",
+        "console"
+      ],
+      "retention": {
+        "dec": 10,
+        "jan": 8,
+        "jun": 6
+      },
+      "traits": {
+        "practical": 6,
+        "sentimental": 8,
+        "chaotic": 10
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "seed-starter-kit",
+      "name": "Herb seed starter kit",
+      "description": "Pots, soil and herb seeds for a windowsill.",
+      "categories": [
+        "gardening",
+        "seeds"
+      ],
+      "interests": [
+        "gardening",
+        "plants",
+        "cooking"
+      ],
+      "tags": [
+        "gardening",
+        "plants",
+        "cooking"
+      ],
+      "price_low": 14,
+      "price_high": 22,
+      "currency": "USD",
+      "size": "medium",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 2,
+      "delivery_days_high": 4,
+      "aliases": [
+        "seed kit",
+        "herb kit",
+        "seeds"
+      ],
+      "retention": {
+        "dec": 8,
+        "jan": 9,
+        "jun": 8
+      },
+      "traits": {
+        "practical": 8,
+        "sentimental": 9,
+        "chaotic": 7
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "garden-tool-set",
+      "name": "Garden tool set",
+      "description": "Hand tools in a canvas tote.",
+      "categories": [
+        "gardening",
+        "tools"
+      ],
+      "interests": [
+        "gardening",
+        "plants",
+        "outdoors"
+      ],
+      "tags": [
+        "gardening",
+        "plants",
+        "outdoors"
+      ],
+      "price_low": 22,
+      "price_high": 34,
+      "currency": "USD",
+      "size": "medium",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 2,
+      "delivery_days_high": 4,
+      "aliases": [
+        "garden tools",
+        "tool set"
+      ],
+      "retention": {
+        "dec": 7,
+        "jan": 9,
+        "jun": 9
+      },
+      "traits": {
+        "practical": 10,
+        "sentimental": 6,
+        "chaotic": 4
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "scented-candle",
+      "name": "Scented candle",
+      "description": "Hand-poured scented candle.",
+      "categories": [
+        "home",
+        "candle"
+      ],
+      "interests": [
+        "home",
+        "relaxation"
+      ],
+      "tags": [
+        "home",
+        "relaxation"
+      ],
+      "price_low": 14,
+      "price_high": 22,
+      "currency": "USD",
+      "size": "small",
+      "scent": "scented",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 1,
+      "delivery_days_high": 3,
+      "aliases": [
+        "candle",
+        "scented candle"
+      ],
+      "retention": {
+        "dec": 9,
+        "jan": 6,
+        "jun": 3
+      },
+      "traits": {
+        "practical": 5,
+        "sentimental": 9,
+        "chaotic": 6
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "watercolour-set",
+      "name": "Watercolour paint set",
+      "description": "Travel watercolour pans and brush.",
+      "categories": [
+        "art",
+        "paint"
+      ],
+      "interests": [
+        "art",
+        "painting",
+        "drawing"
+      ],
+      "tags": [
+        "art",
+        "painting",
+        "drawing"
+      ],
+      "price_low": 16,
+      "price_high": 26,
+      "currency": "USD",
+      "size": "small",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 1,
+      "delivery_days_high": 3,
+      "aliases": [
+        "watercolour set",
+        "paint set",
+        "watercolor set"
+      ],
+      "retention": {
+        "dec": 9,
+        "jan": 8,
+        "jun": 8
+      },
+      "traits": {
+        "practical": 7,
+        "sentimental": 9,
+        "chaotic": 8
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "sketchbook",
+      "name": "Hardbound sketchbook",
+      "description": "Thick-paper sketchbook for daily drawing.",
+      "categories": [
+        "art",
+        "sketchbook"
+      ],
+      "interests": [
+        "art",
+        "drawing",
+        "writing"
+      ],
+      "tags": [
+        "art",
+        "drawing",
+        "writing"
+      ],
+      "price_low": 12,
+      "price_high": 18,
+      "currency": "USD",
+      "size": "medium",
+      "scent": "unknown",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 1,
+      "delivery_days_high": 2,
+      "aliases": [
+        "sketchbook"
+      ],
+      "retention": {
+        "dec": 8,
+        "jan": 8,
+        "jun": 8
+      },
+      "traits": {
+        "practical": 7,
+        "sentimental": 9,
+        "chaotic": 6
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "art-class-voucher",
+      "name": "Art class voucher",
+      "description": "Beginner-friendly art workshop voucher.",
+      "categories": [
+        "experience",
+        "art"
+      ],
+      "interests": [
+        "art",
+        "experience",
+        "painting"
+      ],
+      "tags": [
+        "art",
+        "experience",
+        "painting"
+      ],
+      "price_low": 28,
+      "price_high": 40,
+      "currency": "USD",
+      "size": "small",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 0,
+      "delivery_days_high": 1,
+      "aliases": [
+        "art class",
+        "art workshop"
+      ],
+      "retention": {
+        "dec": 10,
+        "jan": 8,
+        "jun": 7
+      },
+      "traits": {
+        "practical": 5,
+        "sentimental": 9,
+        "chaotic": 9
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "yoga-mat",
+      "name": "Yoga mat",
+      "description": "Non-slip exercise and yoga mat.",
+      "categories": [
+        "fitness",
+        "yoga"
+      ],
+      "interests": [
+        "fitness",
+        "yoga",
+        "health"
+      ],
+      "tags": [
+        "fitness",
+        "yoga",
+        "health"
+      ],
+      "price_low": 20,
+      "price_high": 32,
+      "currency": "USD",
+      "size": "large",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 2,
+      "delivery_days_high": 4,
+      "aliases": [
+        "yoga mat",
+        "exercise mat"
+      ],
+      "retention": {
+        "dec": 8,
+        "jan": 8,
+        "jun": 7
+      },
+      "traits": {
+        "practical": 9,
+        "sentimental": 6,
+        "chaotic": 5
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "resistance-bands",
+      "name": "Resistance band set",
+      "description": "Set of exercise resistance bands.",
+      "categories": [
+        "fitness",
+        "bands"
+      ],
+      "interests": [
+        "fitness",
+        "health",
+        "travel"
+      ],
+      "tags": [
+        "fitness",
+        "health",
+        "travel"
+      ],
+      "price_low": 12,
+      "price_high": 20,
+      "currency": "USD",
+      "size": "small",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 1,
+      "delivery_days_high": 2,
+      "aliases": [
+        "resistance bands",
+        "exercise bands"
+      ],
+      "retention": {
+        "dec": 7,
+        "jan": 8,
+        "jun": 7
+      },
+      "traits": {
+        "practical": 9,
+        "sentimental": 5,
+        "chaotic": 6
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "smart-water-bottle",
+      "name": "Smart water bottle",
+      "description": "Bottle that tracks daily water intake.",
+      "categories": [
+        "fitness",
+        "tech"
+      ],
+      "interests": [
+        "fitness",
+        "tech",
+        "health"
+      ],
+      "tags": [
+        "fitness",
+        "tech",
+        "health"
+      ],
+      "price_low": 24,
+      "price_high": 36,
+      "currency": "USD",
+      "size": "medium",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 2,
+      "delivery_days_high": 4,
+      "aliases": [
+        "water bottle",
+        "smart bottle"
+      ],
+      "retention": {
+        "dec": 8,
+        "jan": 7,
+        "jun": 5
+      },
+      "traits": {
+        "practical": 7,
+        "sentimental": 5,
+        "chaotic": 9
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "wireless-earbuds",
+      "name": "Wireless earbuds",
+      "description": "Compact wireless earbuds with case.",
+      "categories": [
+        "tech",
+        "headphones"
+      ],
+      "interests": [
+        "tech",
+        "music",
+        "fitness"
+      ],
+      "tags": [
+        "tech",
+        "music",
+        "fitness"
+      ],
+      "price_low": 29,
+      "price_high": 44,
+      "currency": "USD",
+      "size": "small",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 1,
+      "delivery_days_high": 3,
+      "aliases": [
+        "earbuds",
+        "wireless earbuds",
+        "headphones"
+      ],
+      "retention": {
+        "dec": 9,
+        "jan": 8,
+        "jun": 7
+      },
+      "traits": {
+        "practical": 8,
+        "sentimental": 6,
+        "chaotic": 7
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "phone-stand",
+      "name": "Adjustable phone stand",
+      "description": "Folding stand for desk or kitchen.",
+      "categories": [
+        "tech",
+        "accessory"
+      ],
+      "interests": [
+        "tech",
+        "cooking",
+        "work"
+      ],
+      "tags": [
+        "tech",
+        "cooking",
+        "work"
+      ],
+      "price_low": 10,
+      "price_high": 16,
+      "currency": "USD",
+      "size": "small",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 1,
+      "delivery_days_high": 2,
+      "aliases": [
+        "phone stand"
+      ],
+      "retention": {
+        "dec": 7,
+        "jan": 8,
+        "jun": 7
+      },
+      "traits": {
+        "practical": 9,
+        "sentimental": 4,
+        "chaotic": 5
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "power-bank",
+      "name": "Pocket power bank",
+      "description": "Fast-charging pocket power bank.",
+      "categories": [
+        "tech",
+        "battery"
+      ],
+      "interests": [
+        "tech",
+        "travel",
+        "photography"
+      ],
+      "tags": [
+        "tech",
+        "travel",
+        "photography"
+      ],
+      "price_low": 18,
+      "price_high": 28,
+      "currency": "USD",
+      "size": "small",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 1,
+      "delivery_days_high": 3,
+      "aliases": [
+        "power bank",
+        "battery pack"
+      ],
+      "retention": {
+        "dec": 8,
+        "jan": 8,
+        "jun": 7
+      },
+      "traits": {
+        "practical": 10,
+        "sentimental": 4,
+        "chaotic": 5
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "camera-strap",
+      "name": "Padded camera strap",
+      "description": "Comfortable adjustable camera strap.",
+      "categories": [
+        "photography",
+        "accessory"
+      ],
+      "interests": [
+        "photography",
+        "travel"
+      ],
+      "tags": [
+        "photography",
+        "travel"
+      ],
+      "price_low": 15,
+      "price_high": 24,
+      "currency": "USD",
+      "size": "small",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 2,
+      "delivery_days_high": 4,
+      "aliases": [
+        "camera strap"
+      ],
+      "retention": {
+        "dec": 7,
+        "jan": 8,
+        "jun": 8
+      },
+      "traits": {
+        "practical": 8,
+        "sentimental": 7,
+        "chaotic": 5
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "photo-print-voucher",
+      "name": "Photo print voucher",
+      "description": "Voucher to print favourite photos.",
+      "categories": [
+        "photography",
+        "voucher"
+      ],
+      "interests": [
+        "photography",
+        "art"
+      ],
+      "tags": [
+        "photography",
+        "art"
+      ],
+      "price_low": 15,
+      "price_high": 25,
+      "currency": "USD",
+      "size": "small",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 0,
+      "delivery_days_high": 2,
+      "aliases": [
+        "photo prints",
+        "print voucher"
+      ],
+      "retention": {
+        "dec": 9,
+        "jan": 8,
+        "jun": 8
+      },
+      "traits": {
+        "practical": 6,
+        "sentimental": 10,
+        "chaotic": 7
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "instant-camera",
+      "name": "Instant camera",
+      "description": "Point-and-shoot instant photo camera.",
+      "categories": [
+        "photography",
+        "camera"
+      ],
+      "interests": [
+        "photography",
+        "tech"
+      ],
+      "tags": [
+        "photography",
+        "tech"
+      ],
+      "price_low": 45,
+      "price_high": 65,
+      "currency": "USD",
+      "size": "medium",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 3,
+      "delivery_days_high": 6,
+      "aliases": [
+        "instant camera",
+        "camera"
+      ],
+      "retention": {
+        "dec": 10,
+        "jan": 8,
+        "jun": 7
+      },
+      "traits": {
+        "practical": 6,
+        "sentimental": 9,
+        "chaotic": 10
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "coffee-beans",
+      "name": "Specialty coffee beans",
+      "description": "Freshly roasted whole coffee beans.",
+      "categories": [
+        "coffee",
+        "beans"
+      ],
+      "interests": [
+        "coffee",
+        "food"
+      ],
+      "tags": [
+        "coffee",
+        "food"
+      ],
+      "price_low": 14,
+      "price_high": 22,
+      "currency": "USD",
+      "size": "small",
+      "scent": "scented",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 1,
+      "delivery_days_high": 3,
+      "aliases": [
+        "coffee beans",
+        "coffee"
+      ],
+      "retention": {
+        "dec": 9,
+        "jan": 7,
+        "jun": 4
+      },
+      "traits": {
+        "practical": 7,
+        "sentimental": 8,
+        "chaotic": 7
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "pour-over-set",
+      "name": "Pour-over coffee set",
+      "description": "Dripper, carafe and filters.",
+      "categories": [
+        "coffee",
+        "brewer"
+      ],
+      "interests": [
+        "coffee",
+        "cooking"
+      ],
+      "tags": [
+        "coffee",
+        "cooking"
+      ],
+      "price_low": 24,
+      "price_high": 36,
+      "currency": "USD",
+      "size": "medium",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 2,
+      "delivery_days_high": 4,
+      "aliases": [
+        "pour over",
+        "coffee set",
+        "dripper"
+      ],
+      "retention": {
+        "dec": 8,
+        "jan": 9,
+        "jun": 8
+      },
+      "traits": {
+        "practical": 8,
+        "sentimental": 8,
+        "chaotic": 6
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "tea-sampler",
+      "name": "Tea sampler box",
+      "description": "Assorted teas in a gift box.",
+      "categories": [
+        "tea",
+        "drinks"
+      ],
+      "interests": [
+        "tea",
+        "food",
+        "relaxation"
+      ],
+      "tags": [
+        "tea",
+        "food",
+        "relaxation"
+      ],
+      "price_low": 16,
+      "price_high": 24,
+      "currency": "USD",
+      "size": "small",
+      "scent": "scented",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 1,
+      "delivery_days_high": 3,
+      "aliases": [
+        "tea sampler",
+        "tea"
+      ],
+      "retention": {
+        "dec": 9,
+        "jan": 7,
+        "jun": 5
+      },
+      "traits": {
+        "practical": 6,
+        "sentimental": 9,
+        "chaotic": 7
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "wine-gift-set",
+      "name": "Wine gift set",
+      "description": "Bottle of wine with opener.",
+      "categories": [
+        "drinks",
+        "wine"
+      ],
+      "interests": [
+        "wine",
+        "food",
+        "celebration"
+      ],
+      "tags": [
+        "wine",
+        "food",
+        "celebration"
+      ],
+      "price_low": 25,
+      "price_high": 40,
+      "currency": "USD",
+      "size": "medium",
+      "scent": "none",
+      "alcohol": true,
+      "subscription": false,
+      "delivery_days_low": 2,
+      "delivery_days_high": 4,
+      "aliases": [
+        "wine",
+        "wine set"
+      ],
+      "retention": {
+        "dec": 9,
+        "jan": 5,
+        "jun": 3
+      },
+      "traits": {
+        "practical": 5,
+        "sentimental": 8,
+        "chaotic": 7
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "cycling-gloves",
+      "name": "Cycling gloves",
+      "description": "Padded fingerless cycling gloves.",
+      "categories": [
+        "cycling",
+        "clothing"
+      ],
+      "interests": [
+        "cycling",
+        "outdoors",
+        "fitness"
+      ],
+      "tags": [
+        "cycling",
+        "outdoors",
+        "fitness"
+      ],
+      "price_low": 14,
+      "price_high": 22,
+      "currency": "USD",
+      "size": "small",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 1,
+      "delivery_days_high": 3,
+      "aliases": [
+        "cycling gloves",
+        "gloves"
+      ],
+      "retention": {
+        "dec": 8,
+        "jan": 8,
+        "jun": 7
+      },
+      "traits": {
+        "practical": 9,
+        "sentimental": 5,
+        "chaotic": 5
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "bike-light-set",
+      "name": "Bike light set",
+      "description": "Rechargeable front and rear bike lights.",
+      "categories": [
+        "cycling",
+        "light"
+      ],
+      "interests": [
+        "cycling",
+        "outdoors",
+        "tech"
+      ],
+      "tags": [
+        "cycling",
+        "outdoors",
+        "tech"
+      ],
+      "price_low": 16,
+      "price_high": 26,
+      "currency": "USD",
+      "size": "small",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 1,
+      "delivery_days_high": 3,
+      "aliases": [
+        "bike lights",
+        "bike light set"
+      ],
+      "retention": {
+        "dec": 8,
+        "jan": 9,
+        "jun": 8
+      },
+      "traits": {
+        "practical": 10,
+        "sentimental": 5,
+        "chaotic": 6
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "multitool",
+      "name": "Pocket multitool",
+      "description": "Compact multitool with pliers and drivers.",
+      "categories": [
+        "tools",
+        "outdoors"
+      ],
+      "interests": [
+        "outdoors",
+        "cycling",
+        "fishing",
+        "tech"
+      ],
+      "tags": [
+        "outdoors",
+        "cycling",
+        "fishing",
+        "tech"
+      ],
+      "price_low": 20,
+      "price_high": 34,
+      "currency": "USD",
+      "size": "small",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 1,
+      "delivery_days_high": 3,
+      "aliases": [
+        "multitool",
+        "multi tool"
+      ],
+      "retention": {
+        "dec": 8,
+        "jan": 9,
+        "jun": 9
+      },
+      "traits": {
+        "practical": 10,
+        "sentimental": 6,
+        "chaotic": 7
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "board-game-expansion",
+      "name": "Board game expansion",
+      "description": "Expansion pack for a popular board game.",
+      "categories": [
+        "gaming",
+        "board game"
+      ],
+      "interests": [
+        "gaming",
+        "games"
+      ],
+      "tags": [
+        "gaming",
+        "games"
+      ],
+      "price_low": 15,
+      "price_high": 25,
+      "currency": "USD",
+      "size": "small",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 2,
+      "delivery_days_high": 5,
+      "aliases": [
+        "game expansion",
+        "expansion"
+      ],
+      "retention": {
+        "dec": 8,
+        "jan": 7,
+        "jun": 6
+      },
+      "traits": {
+        "practical": 6,
+        "sentimental": 8,
+        "chaotic": 8
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "plant-pot-set",
+      "name": "Ceramic plant pot set",
+      "description": "Set of three ceramic plant pots.",
+      "categories": [
+        "gardening",
+        "home"
+      ],
+      "interests": [
+        "gardening",
+        "plants",
+        "home"
+      ],
+      "tags": [
+        "gardening",
+        "plants",
+        "home"
+      ],
+      "price_low": 18,
+      "price_high": 28,
+      "currency": "USD",
+      "size": "medium",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": false,
+      "delivery_days_low": 2,
+      "delivery_days_high": 5,
+      "aliases": [
+        "plant pots",
+        "pots"
+      ],
+      "retention": {
+        "dec": 8,
+        "jan": 8,
+        "jun": 8
+      },
+      "traits": {
+        "practical": 7,
+        "sentimental": 9,
+        "chaotic": 6
+      },
+      "evidence_status": "catalog-provided"
+    },
+    {
+      "id": "fitness-app-subscription",
+      "name": "Fitness app gift subscription",
+      "description": "Three months of a fitness app plan.",
+      "categories": [
+        "fitness",
+        "subscription"
+      ],
+      "interests": [
+        "fitness",
+        "tech",
+        "health"
+      ],
+      "tags": [
+        "fitness",
+        "tech",
+        "health"
+      ],
+      "price_low": 18,
+      "price_high": 18,
+      "currency": "USD",
+      "size": "small",
+      "scent": "none",
+      "alcohol": false,
+      "subscription": true,
+      "delivery_days_low": 0,
+      "delivery_days_high": 1,
+      "aliases": [
+        "fitness subscription",
+        "fitness app"
+      ],
+      "retention": {
+        "dec": 8,
+        "jan": 6,
+        "jun": 3
+      },
+      "traits": {
+        "practical": 7,
+        "sentimental": 5,
+        "chaotic": 6
+      },
+      "evidence_status": "catalog-provided"
+    }
+  ]
+}

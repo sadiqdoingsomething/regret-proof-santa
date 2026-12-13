@@ -1,0 +1,40 @@
+"""Optional live Gemini boundary. Key only from GEMINI_API_KEY env var."""
+import json, os, urllib.request, urllib.error
+from .catalog import ITEMS, BY_ID
+
+def try_ai(profile):
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key:
+        return None
+    model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+    catalog = [{"id": i["id"], "name": i["name"], "tags": i["tags"],
+                "price_low": i["price_low"], "price_high": i["price_high"]} for i in ITEMS]
+    prompt = (
+        "You are the AI inside Santa's Workshop Gift Finder. Choose 9 gift IDs ONLY from this catalog "
+        "for the recipient, then write elf arguments. Return ONLY JSON: "
+        '{"shortlist_ids":[9 catalog ids],"elf_text":{"practical":{"argument":"...","objection":"..."},'
+        '"sentimental":{"argument":"...","objection":"..."},"chaotic":{"argument":"...","objection":"..."}}}\n'
+        f"Recipient profile: {json.dumps(profile)}\nCatalog: {json.dumps(catalog)}")
+    body = json.dumps({"contents": [{"parts": [{"text": prompt}]}],
+                       "generationConfig": {"responseMimeType": "application/json", "temperature": 0.4}}).encode()
+    req = urllib.request.Request(
+        f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+        data=body, headers={"Content-Type": "application/json", "x-goog-api-key": key}, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            data = json.loads(resp.read().decode())
+        text = data["candidates"][0]["content"]["parts"][0]["text"]
+        parsed = json.loads(text)
+    except Exception:
+        return None
+    ids = [i for i in parsed.get("shortlist_ids", []) if i in BY_ID][:9]
+    if len(ids) < 3:
+        return None
+    elf_text = parsed.get("elf_text") if isinstance(parsed.get("elf_text"), dict) else {}
+    clean = {}
+    for k in ("practical", "sentimental", "chaotic"):
+        v = elf_text.get(k) or {}
+        if isinstance(v, dict) and v.get("argument"):
+            clean[k] = {"argument": str(v["argument"])[:600],
+                        "objection": str(v.get("objection") or "")[:600]}
+    return {"shortlist_ids": ids, "elf_text": clean}
