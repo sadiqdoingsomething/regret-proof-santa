@@ -62,8 +62,8 @@ Optional live AI: `GEMINI_API_KEY=... .venv/bin/uvicorn app.main:app --port 8000
 
 ## Tests
 
-35 unit/hardening tests, plus fuzz, concurrency and crash-hunting rounds
-(thousands of hostile cases, zero server errors, winner always eligible and
+40 unit/hardening tests, plus fuzz, concurrency and crash-hunting rounds
+(over 5,700 hostile cases, zero server errors, winner always eligible and
 within budget).
 
 ```bash
