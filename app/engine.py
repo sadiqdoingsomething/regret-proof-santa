@@ -84,7 +84,7 @@ def preflight(profile):
                 "question": "What is your maximum budget in USD? Santa will not guess your money."}
     return None
 
-def _norm(s): return re.sub(r"[^a-z0-9 ]", " ", str(s).lower()).strip()
+def _norm(s): return " ".join(re.sub(r"[^a-z0-9 ]", " ", str(s).lower()).split())
 def _tokens(s): return set(_norm(s).split())
 
 def retrieval_score(item, profile):

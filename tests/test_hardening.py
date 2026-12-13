@@ -28,6 +28,14 @@ class TestHardening(unittest.TestCase):
         r = decide({"interests": ["fishing"], "budget": 40, "already_owns": ["!!!"],
                     "dislikes": ["!!!"], "candidate_ids": ["compact-outdoor-notebook"]})
         self.assertEqual(r["winner"]["item"]["id"], "compact-outdoor-notebook")
+    def test_duplicate_alias_whitespace_normalized(self):
+        # Regression: "spinning  rod" (double space) bypassed DUPLICATE_OWNED
+        # because _norm did not collapse whitespace before alias matching.
+        for owned in ("spinning  rod", "  SPINNING\tROD  ", "Fishing-Rod!!"):
+            r = decide({"interests": ["fishing"], "budget": 100,
+                        "already_owns": [owned], "candidate_ids": ["fishing-rod"]})
+            rod = [c for c in r["candidates"] if c["item"]["id"] == "fishing-rod"][0]
+            self.assertEqual(rod["status"], "VETOED", owned)
     def test_validate_claims_abuse(self):
         p = normalize_profile({"interests": ["fishing"], "budget": 40})
         out = validate_claims([None, "x", {"claim_type": "WITHIN_BUDGET"}], p)
