@@ -92,7 +92,7 @@ function render(d){$('status').textContent=d.mode_label||'';
  if(d.outcome==='preflight_refusal'){$('wall').innerHTML='<p><strong>'+esc(d.refusal.code)+'</strong><br>'+esc(d.refusal.question)+'</p>';
   $('elves').innerHTML='';$('receipt').innerHTML='<p>Santa refuses to guess. No AI call was made.</p>';return}
  $('wall').innerHTML=d.candidates.map(c=>{const bad=c.gate.rules.filter(r=>r.status!=='PASS');
-  return `<article class="card ${esc(c.status)}"><span class="stamp">${c.status.replace('_',' ')}</span>
+  return `<article class="card ${esc(c.status)}"><span class="stamp">${esc(c.status.replace('_',' '))}</span>
   <h3>${esc(c.item.name)}</h3><div class="price">Est. $${c.item.price_low}–$${c.item.price_high}</div>
   <p>${esc(c.item.description)}</p>${bad.map(r=>`<span class="code">${esc(r.code)}</span>`).join('')}
   ${c.gate.blocked_reasons.map(r=>`<p class="reason">${esc(r)}</p>`).join('')}

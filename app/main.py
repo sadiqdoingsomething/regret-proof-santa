@@ -22,7 +22,20 @@ async def security_headers(request, call_next):
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["Referrer-Policy"] = "no-referrer"
+    response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
+    response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+    response.headers["Cross-Origin-Resource-Policy"] = "same-origin"
+    if request.url.path.startswith("/api/"):
+        # Responses echo the recipient profile; never let caches store them.
+        response.headers["Cache-Control"] = "no-store"
     return response
+
+def json_content_type_ok(request):
+    """POST endpoints require application/json. This blocks cross-site
+    'simple request' / form posts (text/plain) that skip CORS preflight
+    and would otherwise burn Gemini quota from a victim's browser."""
+    ctype = (request.headers.get("content-type") or "").split(";")[0].strip().lower()
+    return ctype == "application/json"
 
 def rate_limited(request):
     now = time.monotonic()
@@ -70,6 +83,8 @@ def demo_profile():
 
 @app.post("/api/decide")
 async def api_decide(request: Request):
+    if not json_content_type_ok(request):
+        return JSONResponse({"error": "application/json required"}, status_code=415)
     if rate_limited(request):
         return JSONResponse({"error": "rate limited"}, status_code=429)
     payload, err = await read_json_object(request)
@@ -92,6 +107,8 @@ async def api_decide(request: Request):
 
 @app.post("/api/replay")
 async def api_replay(request: Request):
+    if not json_content_type_ok(request):
+        return JSONResponse({"error": "application/json required"}, status_code=415)
     if rate_limited(request):
         return JSONResponse({"error": "rate limited"}, status_code=429)
     payload, err = await read_json_object(request)
