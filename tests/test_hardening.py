@@ -48,3 +48,17 @@ class TestHardening(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class TestRateLimitHardening(unittest.TestCase):
+    def test_rotating_client_hosts_hit_global_cap(self):
+        from types import SimpleNamespace
+        from app import main
+        main._hits.clear(); main._global_hits.clear()
+        limited_at = None
+        for i in range(400):
+            req = SimpleNamespace(client=SimpleNamespace(host=f"10.0.{i // 250}.{i % 250}"))
+            if main.rate_limited(req):
+                limited_at = i; break
+        self.assertIsNotNone(limited_at)
+        self.assertLessEqual(limited_at, 301)
+        main._hits.clear(); main._global_hits.clear()

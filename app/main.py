@@ -9,6 +9,7 @@ from .ai import try_ai
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 app = FastAPI(title="Regret-Proof Santa", docs_url=None, redoc_url=None, openapi_url=None)
 _hits = defaultdict(deque)
+_global_hits = deque()
 MAX_BODY = 64 * 1024
 
 @app.middleware("http")
@@ -25,9 +26,16 @@ async def security_headers(request, call_next):
 
 def rate_limited(request):
     now = time.monotonic()
-    if len(_hits) > 10000:  # bound memory from many distinct clients
+    # Global cap: rotating spoofed X-Forwarded-For values (trusted proxy
+    # headers) must not bypass limits or burn Gemini quota unbounded.
+    while _global_hits and _global_hits[0] < now - 60: _global_hits.popleft()
+    _global_hits.append(now)
+    if len(_global_hits) > 300: return True
+    if len(_hits) > 10000:  # hard-bound memory from many distinct clients
         for k in [k for k, q in _hits.items() if not q or q[-1] < now - 60]:
             del _hits[k]
+        while len(_hits) > 10000:
+            _hits.pop(next(iter(_hits)))
     q = _hits[request.client.host if request.client else "local"]
     while q and q[0] < now - 60: q.popleft()
     q.append(now)
