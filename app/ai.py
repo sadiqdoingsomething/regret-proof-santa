@@ -1,5 +1,5 @@
 """Optional live Gemini boundary. Key only from GEMINI_API_KEY env var."""
-import json, os, urllib.request, urllib.error
+import json, os, time, urllib.request, urllib.error
 from .catalog import ITEMS, BY_ID
 from .engine import retrieve
 
@@ -23,8 +23,15 @@ def try_ai(profile):
         f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
         data=body, headers={"Content-Type": "application/json", "x-goog-api-key": key}, method="POST")
     try:
-        with urllib.request.urlopen(req, timeout=45) as resp:
-            data = json.loads(resp.read().decode())
+        for attempt in range(2):
+            try:
+                with urllib.request.urlopen(req, timeout=45) as resp:
+                    data = json.loads(resp.read().decode())
+                break
+            except urllib.error.HTTPError as e:
+                if e.code in (429, 503) and attempt == 0:
+                    time.sleep(3); continue
+                raise
         text = "".join(part.get("text","") for part in data["candidates"][0]["content"]["parts"])
         t = text.strip().strip("`")
         if t.lower().startswith("json"): t = t[4:].strip()
