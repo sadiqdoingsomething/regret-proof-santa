@@ -3,10 +3,10 @@ import json, os, urllib.request, urllib.error
 from .catalog import ITEMS, BY_ID
 
 def try_ai(profile):
-    key = os.environ.get("GEMINI_API_KEY")
+    key = (os.environ.get("GEMINI_API_KEY") or "").strip()
     if not key:
         return None
-    model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+    model = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
     catalog = [{"id": i["id"], "name": i["name"], "tags": i["tags"],
                 "price_low": i["price_low"], "price_high": i["price_high"]} for i in ITEMS]
     prompt = (
@@ -21,7 +21,7 @@ def try_ai(profile):
         f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
         data=body, headers={"Content-Type": "application/json", "x-goog-api-key": key}, method="POST")
     try:
-        with urllib.request.urlopen(req, timeout=12) as resp:
+        with urllib.request.urlopen(req, timeout=25) as resp:
             data = json.loads(resp.read().decode())
         text = data["candidates"][0]["content"]["parts"][0]["text"]
         parsed = json.loads(text)
